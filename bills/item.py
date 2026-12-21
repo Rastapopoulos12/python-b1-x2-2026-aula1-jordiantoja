@@ -14,28 +14,40 @@ class TaxType(Enum):
 
 class Tax:
     # Write the parameters in the next line
-    def __init__():
-        # Write here your code
+    def __init__(self, tax_id: str, tax_type: TaxType, percentage: float):
+        self.tax_id = tax_id
+        self.tax_type = tax_type
+        self.percentage = percentage
         pass
 
 
 class Product:
      # Write the parameters in the next line
-    def __init__():
-        # Write here your code
+    def __init__(self, product_id: str, name: str, expiration_date: datetime, bar_code: str, quantity: int, price: float, taxes: list[Tax]):
+        self.product_id = product_id
+        self.name = name
+        self.expiration_date = expiration_date
+        self.bar_code = bar_code
+        self.quantity = quantity
+        self.price = price
+        self.taxes = taxes
         pass        
 
     def calculate_tax(self, tax: Tax) -> float:
-        # Write here your code
-        pass
+        total_amount = self.quantity * self.price
+        calc_tax = total_amount * tax.percentage
+        return calc_tax
 
     def calculate_total_taxes(self) -> float:
-        # Write here your code
-        pass
+        total_tax = 0
+        for i in self.taxes:
+            total_tax += self.calculate_tax(i)
+        return total_tax
 
     def calculate_total(self) -> float:
-        # Write here your code
-        pass
+        total_amount = self.quantity * self.price
+        taxed_total = total_amount + self.calculate_total_taxes()
+        return taxed_total
 
     def __eq__(self, another):
         # Do not change this method
@@ -55,13 +67,17 @@ class Product:
 
 class Bill:
     def __init__(self, bill_id: str, sale_date: datetime, seller: Seller, buyer: Buyer, products: list[Product]):
-        # Write here your code
-        pass
+        self.bill_id = bill_id
+        self.sale_date = sale_date
+        self.seller = seller
+        self.buyer = buyer
+        self.products = products
        
-
     def calculate_total(self) -> float:
-        # Write here your code
-        pass
+        calc_total = 0
+        for i in self.products:
+            calc_total += i.calculate_total()
+        return calc_total
 
     def print(self):
         # Do not change this method
